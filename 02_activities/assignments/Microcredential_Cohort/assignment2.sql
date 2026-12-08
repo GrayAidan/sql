@@ -57,7 +57,6 @@ FROM
 WHERE market_date < '2022-04-29'
 ORDER BY customer_id, market_date
 ;
-
 --END QUERY
 
 
@@ -88,7 +87,6 @@ SELECT *
 FROM new_visit_list
 WHERE visit < 6
 ORDER BY customer_id, visit;
-
 --END QUERY
 
 
@@ -200,7 +198,6 @@ UNION ALL
 SELECT * 
 FROM temp.market_sales_ranked
 WHERE ranking = 142;
-
 --END QUERY
 
 
@@ -271,10 +268,6 @@ WHERE product_qty_type == 'unit'
 ORDER BY product_id
 ;
 
-
-
-
-
 --END QUERY
 
 
@@ -342,10 +335,6 @@ SET current_quantity = last_quantity_per.quantity
 FROM last_quantity_per
 --STEP FOUR
 WHERE product_units.product_id = last_quantity_per.product_id;
-
-SELECT *
-FROM product_units
-;
 
 --END QUERY
 
