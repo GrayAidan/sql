@@ -85,7 +85,7 @@ ORDER BY customer_id, market_date
 
 SELECT *
 FROM new_visit_list
-WHERE visit < 6
+WHERE visit = 1
 ORDER BY customer_id, visit;
 --END QUERY
 
@@ -100,7 +100,7 @@ SELECT *
 FROM
 -- inner query
 (
-	SELECT customer_id, product_id,
+	SELECT customer_id, product_id, market_date,
 	COUNT(*) as times_purchased
 	
 	FROM customer_purchases
