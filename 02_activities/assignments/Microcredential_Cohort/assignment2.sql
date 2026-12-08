@@ -101,11 +101,10 @@ FROM
 -- inner query
 (
 	SELECT customer_id, product_id, market_date,
-	COUNT(*) as times_purchased
+	COUNT(*) OVER(PARTITION BY customer_id, product_id) as times_purchased
 	
 	FROM customer_purchases
 	WHERE market_date < '2022-04-29'
-	GROUP BY product_id, customer_id
 	
 )
 ORDER BY customer_id, product_id
@@ -123,7 +122,7 @@ Remove any trailing or leading whitespaces. Don't just use a case statement for 
 |----------------------------|-------------|
 | Habanero Peppers - Organic | Organic     |
 
-Hint: you might need to use INSTR(product_name,'-') to find the hyphens. INSTR will help split the column. */
+Hint: you might need to use INSTR(product_name,'-') to find the hyphens. INSTR will help split the column. *
 --QUERY 5
 SELECT product_name,
 CASE WHEN product_name LIKE '%-%' THEN SUBSTR(product_name, INSTR(product_name, '-') +2)
@@ -135,7 +134,7 @@ FROM product;
 --END QUERY
 
 
-/* 2. Filter the query to show any product_size value that contain a number with REGEXP. */
+/* 2. Filter the query to show any product_size value that contain a number with REGEXP. *
 --QUERY 6
 SELECT product_name,
 CASE WHEN product_name LIKE '%-%' THEN SUBSTR(product_name, INSTR(product_name, '-') +2)
@@ -157,7 +156,7 @@ HINT: There are a possibly a few ways to do this query, but if you're struggling
 2) Create another CTE/Temp table with a rank windowed function on the previous query to create 
 "best day" and "worst day"; 
 3) Query the second temp table twice, once for the best day, once for the worst day, 
-with a UNION binding them. */
+with a UNION binding them. *
 --QUERY 7
 DROP TABLE IF EXISTS temp.total_market_sales;
 
@@ -213,7 +212,7 @@ HINT: Be sure you select only relevant columns and rows.
 Remember, CROSS JOIN will explode your table rows, so CROSS JOIN should likely be a subquery. 
 Think a bit about the row counts: how many distinct vendors, product names are there (x)?
 How many customers are there (y). 
-Before your final group by you should have the product of those two queries (x*y).  */
+Before your final group by you should have the product of those two queries (x*y).  *
 --QUERY 8
 DROP TABLE IF EXISTS temp.vendor_name_products;
 
@@ -257,7 +256,7 @@ GROUP BY vendor_name, product_name
 /*1.  Create a new table "product_units". 
 This table will contain only products where the `product_qty_type = 'unit'`. 
 It should use all of the columns from the product table, as well as a new column for the `CURRENT_TIMESTAMP`.  
-Name the timestamp column `snapshot_timestamp`. */
+Name the timestamp column `snapshot_timestamp`. *
 --QUERY 9
 DROP TABLE IF EXISTS temp.product_units;
 
@@ -272,7 +271,7 @@ ORDER BY product_id
 
 
 /*2. Using `INSERT`, add a new row to the product_units table (with an updated timestamp). 
-This can be any product you desire (e.g. add another record for Apple Pie). */
+This can be any product you desire (e.g. add another record for Apple Pie). *
 --QUERY 10
 INSERT INTO product_units
 VALUES(24, 'Red Velvet', 'large', 4, 'unit', CURRENT_TIMESTAMP);
@@ -283,7 +282,7 @@ VALUES(24, 'Red Velvet', 'large', 4, 'unit', CURRENT_TIMESTAMP);
 -- DELETE
 /* 1. Delete the older record for whatever product you added. 
 
-HINT: If you don't specify a WHERE clause, you are going to have a bad time.*/
+HINT: If you don't specify a WHERE clause, you are going to have a bad time.*
 --QUERY 11
 DELETE FROM product_units
 WHERE product_id == 24;
@@ -307,7 +306,7 @@ Second, coalesce null values to 0 (if you don't have null values, figure out how
 Third, SET current_quantity = (...your select statement...), remembering that WHERE can only accommodate one column. 
 Finally, make sure you have a WHERE statement to update the right row, 
 	you'll need to use product_units.product_id to refer to the correct row within the product_units table. 
-When you have all of these components, you can run the update statement. */
+When you have all of these components, you can run the update statement. *
 --QUERY 12
 ALTER TABLE product_units
 ADD current_quantity INT
